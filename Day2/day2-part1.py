@@ -1,0 +1,20 @@
+file = open("input.txt")
+l = file.read().strip()
+
+map = {
+    "r":0,
+    "o":1,
+    "y":2,
+    "g":3,
+    "b":4,
+    "v":5,
+}
+
+d = 0
+prev = 0
+for c in l :
+    curr = map[c]
+    d += (curr - prev) % 6 or 6
+    prev = curr
+
+print(f"Distance: {d}")
